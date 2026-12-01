@@ -1,0 +1,46 @@
+int * caricadati(const char[], int&);
+
+
+
+
+
+int * caricadati(const char nomefile[], int& ndati){
+    int dato;
+    int * dati;
+    ifstream file_in;
+
+    file_in.open(nomefile);
+    if(file_in.fail()){
+        cout << "\nerrore nell'apertura\n";
+        return NULL;
+    }
+    else {
+
+        ndati = 0;
+
+        file_in >> dato;
+        while(!file_in.eof()){
+            ndati++;
+            file_in >> dato;
+        }
+        file_in.close();
+
+        dati = new int[ndati];
+        file_in.open("votiZoppi.dat");
+
+        if(file_in.fail()){
+        cout << "\nerrore nella seconda apertura\n";
+        return NULL;
+        }
+        else{
+            for(int i=0; i<ndati; i++){
+            file_in >> dati[i];
+            }
+        }
+
+        file_in.close();
+        
+        return dati;
+    }
+
+}
